@@ -56,7 +56,7 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 <body>
 <canvas id="cv"></canvas>
 
-<div id="hud"><div class="px" id="stars">★ 0/10</div><div><button id="snd" aria-label="Toggle sound">SND ON</button></div></div>
+<div id="hud"><div class="px" id="stars">★ 0/10</div></div>
 
 <div id="title">
   <h1>STARFIELD<br>QUEST</h1>
@@ -97,7 +97,7 @@ const CONFIG={
     {t:"Because you're you",x:"Not for one thing you do, but for everything you are. You're the person I'm proudest to love.",photo:""}
   ],
   letter:"I hope you felt even a little of how much you mean to me.\nThank you for being you.\nI love you today, and more tomorrow.",
-  ask:"SEND MY LOVE", answer:"I love you. Always. ♥"
+  ask:"SEND MY LOVE ♥", answer:"I love you. Always. 💗"
 };
 /* ============================================= */
 const $=id=>document.getElementById(id),C=CONFIG,R=C.reasons.slice(0,10),N=R.length;
@@ -165,7 +165,6 @@ function burst(x,y,n){const cs=["#ffe66d","#ff6fa5","#7fe7ff","#f4f1ff"];for(let
 let AC,mute=false,bgm;
 function beep(f,d,at,type){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(at||0);o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.05,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
 function jingle(base){[1,1.25,1.5,2].forEach((m,i)=>beep(base*m,.12,i*.09))}
-$("snd").onclick=()=>{mute=!mute;$("snd").textContent=mute?"SND OFF":"SND ON";if(bgm)mute?bgm.pause():bgm.play().catch(()=>{})};
 
 /* flow */
 function catchStar(){if(st!=="play")return;const p=starPos();fly={sx:p.x,sy:p.y,tt:0};st="fly";$("hint").style.display="none";jingle(330*Math.pow(2,lvl/10))}
