@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Starfield Quest</title>
+<title>Mini Game @Gaanggers</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0d1b3e;--purple:#3a1c71;--pink:#ff6fa5;--star:#ffe66d;--white:#f4f1ff}
@@ -18,7 +18,7 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 .btn{font-family:'Press Start 2P','Courier New',monospace;font-size:.8rem;background:var(--pink);color:#1a0b2e;border:0;padding:.9rem 1.2rem;box-shadow:0 5px 0 #b13e6f}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b13e6f}
 
-#hud{position:fixed;top:.8rem;left:.8rem;right:.8rem;z-index:10;display:flex;justify-content:space-between;align-items:center;font-size:.7rem;pointer-events:none;opacity:0;transition:opacity .5s}
+#hud{position:fixed;top:.8rem;left:.8rem;right:.8rem;z-index:10;display:flex;justify-content:space-between;align-items:center;font-size:.55rem;pointer-events:none;opacity:0;transition:opacity .5s}
 #hud.on{opacity:1}
 #hud .px{color:var(--star);text-shadow:2px 2px 0 #000}
 #hud div:last-child{display:flex;gap:.5rem;pointer-events:auto}
@@ -43,14 +43,14 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 #end{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:1rem;pointer-events:none}
 #end.on{display:flex}
 #end .box{pointer-events:auto;max-width:34rem;width:100%;max-height:86vh;overflow:auto;padding:1.4rem 1.2rem;text-align:center}
-#end h2{font-family:'Press Start 2P',monospace;font-size:clamp(.6rem,2.8vw,.85rem);color:var(--star);line-height:1.5;margin-bottom:.8rem}
-#rlist{text-align:left;font-size:1.35rem;line-height:1.1;margin-bottom:1rem;padding-left:1.4rem;color:#e6e0ff}
+#end h2{font-family:'Press Start 2P',monospace;font-size:clamp(.5rem,2.3vw,.7rem);color:var(--star);line-height:1.5;margin-bottom:.8rem}
+#rlist{text-align:left;font-size:1.15rem;line-height:1.1;margin-bottom:1rem;padding-left:1.4rem;color:#e6e0ff}
 #rlist li{margin-bottom:.45rem}
 #rlist b{color:var(--star);font-weight:400}
-#letter{font-size:1.6rem;line-height:1.15;white-space:pre-line;margin-bottom:.8rem}
-#sig{color:var(--pink);margin-bottom:.8rem}
-#score{font-family:'Press Start 2P',monospace;font-size:.6rem;color:#9a94cf;margin-bottom:1.1rem;line-height:1.7}
-#msg{margin-top:1rem;font-size:1.8rem;line-height:1.1;color:var(--pink);min-height:4.4rem}
+#letter{font-size:1.3rem;line-height:1.15;white-space:pre-line;margin-bottom:.8rem}
+#sig{color:var(--pink);font-size:1.3rem;margin-bottom:.8rem}
+#score{font-family:'Press Start 2P',monospace;font-size:.5rem;color:#9a94cf;margin-bottom:1.1rem;line-height:1.7}
+#msg{margin-top:1rem;font-size:1.45rem;line-height:1.1;color:var(--pink);min-height:3.6rem}#end .btn{font-size:.58rem;padding:.7rem 1rem}
 </style>
 </head>
 <body>
@@ -80,7 +80,7 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 <script>
 /* ================= EDIT HERE ================= */
 const CONFIG={
-  herName:"Her name", myName:"Your name",
+  herName:"His/her name", myName:"Your name",
   music:"",                                  // optional "song.mp3" in same folder
   me:{accent:"#4da3ff", visor:"#7fe7ff"},    // astronaut colors (Player 1 = you)
   her:{accent:"#ff6fa5", visor:"#ffc2dc"},   // Player 2 = her
