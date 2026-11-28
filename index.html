@@ -128,7 +128,7 @@ function starPos(){
    case 3:x=cx+ax*.8*Math.cos(u*1.3);y=cy+ay*1.4*Math.sin(u*1.3);break;
    default:x=cx+ax*Math.sin(u*1.4);y=cy+ay*1.3*Math.sin(u*2.8)}
   const b=Math.min(1,starT*.9);x=W+40+(x-W-40)*(1-Math.pow(1-b,3));return{x,y}}
-function drawStar(x,y,s,a){ctx.globalAlpha=a*.25;ctx.fillStyle="#ffe66d";ctx.fillRect(x-s*7,y-s*7,s*14,s*14);ctx.globalAlpha=a;spr(STAR,x-4.5*s,y-4.5*s,{Y:"#ffe66d"},s);ctx.globalAlpha=1}
+function drawStar(x,y,s,a){const g=Math.max(s+1,Math.round(s*1.6));ctx.globalAlpha=a*.22;spr(STAR,x-4.5*g,y-4.5*g,{Y:"#ffe66d"},g);ctx.globalAlpha=a;spr(STAR,x-4.5*s,y-4.5*s,{Y:"#ffe66d"},s);ctx.globalAlpha=1}
 function line(a,b,w){ctx.strokeStyle="#ff9ccb";ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
 
 let last=0;
@@ -141,7 +141,7 @@ function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/10
   const pulse=done?.6+.4*Math.sin(t*4):.55;
   for(let i=1;i<lit;i++){ctx.globalAlpha=pulse;line(pts[i-1],pts[i],P*.7)}
   if(lit>=N){ctx.globalAlpha=pulse;line(pts[N-1],pts[0],P*.7)}ctx.globalAlpha=1;
-  pts.forEach((p,i)=>{if(i<lit)drawStar(p.x,p.y,Math.max(2,P*.55),1);else{ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(p.x-P/2,p.y-P/2,P,P)}});
+  pts.forEach((p,i)=>{if(i<lit)drawStar(p.x,p.y,Math.max(2,P*.55),1);else{const u=Math.max(2,P*.55);ctx.globalAlpha=.3;spr(STAR,p.x-4.5*u,p.y-4.5*u,{Y:"#fff"},u);ctx.globalAlpha=1}});
   // ground layers
   [[.2,"#2a1760",gy-P*7,.011,6],[.5,"#3a1c71",gy-P*2,.02,4]].forEach(([sp,col,base,fq,k])=>{ctx.fillStyle=col;for(let x=0;x<W+P;x+=P){const wx=x+off*sp,h=Math.round((Math.sin(wx*fq)*.5+.5+Math.sin(wx*fq*2.7)*.25)*k)*P;ctx.fillRect(x,base-h,P,H-base+h)}});
   ctx.fillStyle="#52328f";ctx.fillRect(0,gy,W,H-gy);ctx.fillStyle="#3f2573";
