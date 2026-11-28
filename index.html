@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Reason Why @Ganggers</title>
+<title>Starfield Quest</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0d1b3e;--purple:#3a1c71;--pink:#ff6fa5;--star:#ffe66d;--white:#f4f1ff}
@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 #title{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;text-align:center;padding:1rem;background:rgba(10,16,48,.35);transition:opacity .8s,visibility .8s}
 #title.gone{opacity:0;visibility:hidden}
 #title h1{font-family:'Press Start 2P',monospace;font-size:clamp(1.6rem,8vw,3.6rem);line-height:1.3;color:var(--star);text-shadow:4px 4px 0 var(--pink),8px 8px 0 #000}
-#title .who{font-size:1.7rem;color:#cfc8ff}
+#title .who{font-size:1.25rem;line-height:1.2;color:#cfc8ff}#title .who div:nth-child(2){color:var(--pink);font-size:1rem}
 #title .who b{color:var(--pink);font-weight:400}
 #start{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -43,14 +43,14 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 #end{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:1rem;pointer-events:none}
 #end.on{display:flex}
 #end .box{pointer-events:auto;max-width:34rem;width:100%;max-height:86vh;overflow:auto;padding:1.4rem 1.2rem;text-align:center}
-#end h2{font-family:'Press Start 2P',monospace;font-size:clamp(.9rem,4vw,1.3rem);color:var(--star);line-height:1.5;margin-bottom:.8rem}
+#end h2{font-family:'Press Start 2P',monospace;font-size:clamp(.6rem,2.8vw,.85rem);color:var(--star);line-height:1.5;margin-bottom:.8rem}
 #rlist{text-align:left;font-size:1.35rem;line-height:1.1;margin-bottom:1rem;padding-left:1.4rem;color:#e6e0ff}
 #rlist li{margin-bottom:.45rem}
 #rlist b{color:var(--star);font-weight:400}
 #letter{font-size:1.6rem;line-height:1.15;white-space:pre-line;margin-bottom:.8rem}
 #sig{color:var(--pink);margin-bottom:.8rem}
 #score{font-family:'Press Start 2P',monospace;font-size:.6rem;color:#9a94cf;margin-bottom:1.1rem;line-height:1.7}
-#msg{margin-top:1rem;font-size:1.8rem;color:var(--pink);min-height:2rem}
+#msg{margin-top:1rem;font-size:1.8rem;line-height:1.1;color:var(--pink);min-height:4.4rem}
 </style>
 </head>
 <body>
@@ -80,7 +80,7 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 <script>
 /* ================= EDIT HERE ================= */
 const CONFIG={
-  herName:"Her/his name", myName:"Your name",
+  herName:"Her name", myName:"Your name",
   music:"",                                  // optional "song.mp3" in same folder
   me:{accent:"#4da3ff", visor:"#7fe7ff"},    // astronaut colors (Player 1 = you)
   her:{accent:"#ff6fa5", visor:"#ffc2dc"},   // Player 2 = her
@@ -97,7 +97,7 @@ const CONFIG={
     {t:"Because you're you",x:"Not for one thing you do, but for everything you are. You're the person I'm proudest to love.",photo:""}
   ],
   letter:"I hope you felt even a little of how much you mean to me.\nThank you for being you.\nI love you today, and more tomorrow.",
-  ask:"SEND MY LOVE ♥", answer:"I love you. Always. 💗"
+  ask:"SEND MY LOVE", answer:"I love you. Always. ♥"
 };
 /* ============================================= */
 const $=id=>document.getElementById(id),C=CONFIG,R=C.reasons.slice(0,10),N=R.length;
@@ -187,7 +187,7 @@ $("start").onclick=()=>{$("title").classList.add("gone");$("hud").classList.add(
   setTimeout(spawn,700)};
 $("ask").onclick=()=>{$("msg").textContent=C.answer;jingle(660);for(let k=0;k<8;k++)setTimeout(()=>burst(W*(.1+Math.random()*.8),H*(.1+Math.random()*.4),26),k*260)};
 
-$("who").innerHTML="";const w=$("who");w.append("P1 ");const b1=document.createElement("b");b1.textContent=C.myName;const b2=document.createElement("b");b2.textContent=C.herName;w.append(b1," ♥ P2 ",b2);
+const w=$("who");w.innerHTML="";const mk=(l,n)=>{const d=document.createElement("div"),b=document.createElement("b");b.textContent=n;d.append(l,b);return d};const hh=document.createElement("div");hh.textContent="♥";w.append(mk("P1 ",C.myName),hh,mk("P2 ",C.herName));
 $("letter").textContent=C.letter;$("sig").textContent="— "+C.myName;$("ask").textContent=C.ask;
 </script>
 </body>
